@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusStay — Student Housing Platform</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --c-bg:#f8f7f4;
+  --c-white:#ffffff;
+  --c-ink:#0f1623;
+  --c-ink2:#3d4456;
+  --c-muted:#8892a4;
+  --c-border:#e8e4dc;
+  --c-blue:#1d4ed8;
+  --c-blue-light:#eff6ff;
+  --c-blue-mid:#3b82f6;
+  --c-orange:#ea580c;
+  --c-orange-light:#fff7ed;
+  --c-green:#059669;
+  --c-green-light:#ecfdf5;
+  --c-red:#dc2626;
+  --c-yellow:#d97706;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.05);
+  --shadow-md:0 4px 16px rgba(0,0,0,.09),0 2px 6px rgba(0,0,0,.05);
+  --shadow-lg:0 12px 40px rgba(0,0,0,.11),0 4px 12px rgba(0,0,0,.06);
+  --shadow-xl:0 24px 64px rgba(0,0,0,.13);
+  --r-sm:8px;--r-md:14px;--r-lg:20px;--r-xl:28px;--r-full:9999px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Sora',system-ui,sans-serif;background:var(--c-bg);color:var(--c-ink);-webkit-font-smoothing:antialiased;min-height:100vh}
+button{font-family:'Sora',system-ui,sans-serif;cursor:pointer;border:none;background:none}
+input,textarea,select{font-family:'Sora',system-ui,sans-serif}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#d1d5db;border-radius:9999px}
+ 
+/* Utility classes */
+.flex{display:flex}.flex-col{flex-direction:column}.items-center{align-items:center}
+.justify-between{justify-content:space-between}.justify-center{justify-content:center}
+.gap-1{gap:4px}.gap-2{gap:8px}.gap-3{gap:12px}.gap-4{gap:16px}.gap-6{gap:24px}.gap-8{gap:32px}
+.w-full{width:100%}.h-full{height:100%}.min-h-screen{min-height:100vh}
+.text-sm{font-size:13px}.text-xs{font-size:11px}.text-base{font-size:15px}.text-lg{font-size:18px}
+.text-xl{font-size:20px}.text-2xl{font-size:24px}.text-3xl{font-size:30px}.text-4xl{font-size:36px}
+.font-medium{font-weight:500}.font-semibold{font-weight:600}.font-bold{font-weight:700}.font-extrabold{font-weight:800}
+.text-muted{color:var(--c-muted)}.text-blue{color:var(--c-blue)}.text-orange{color:var(--c-orange)}
+.text-green{color:var(--c-green)}.text-white{color:#fff}.text-ink{color:var(--c-ink)}
+.rounded-sm{border-radius:var(--r-sm)}.rounded-md{border-radius:var(--r-md)}.rounded-lg{border-radius:var(--r-lg)}
+.rounded-xl{border-radius:var(--r-xl)}.rounded-full{border-radius:var(--r-full)}
+.overflow-hidden{overflow:hidden}.relative{position:relative}.absolute{position:absolute}
+.fixed{position:fixed}.sticky{position:sticky}.top-0{top:0}.z-50{z-index:50}.z-10{z-index:10}
+.p-4{padding:16px}.p-6{padding:24px}.px-4{padding:0 16px}.py-2{padding:8px 0}.py-3{padding:12px 0}
+.mx-auto{margin:0 auto}.mb-2{margin-bottom:8px}.mb-4{margin-bottom:16px}.mb-6{margin-bottom:24px}
+.mt-2{margin-top:8px}.mt-4{margin-top:16px}.mt-6{margin-top:24px}.mt-8{margin-top:32px}
+.grid{display:grid}.col-3{grid-template-columns:repeat(3,1fr)}.col-2{grid-template-columns:repeat(2,1fr)}
+.col-4{grid-template-columns:repeat(4,1fr)}
+.truncate{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.line-clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cursor-pointer{cursor:pointer}
+.opacity-0{opacity:0}.opacity-100{opacity:1}
+.transition{transition:all .2s ease}
+.pointer-events-none{pointer-events:none}
+.select-none{user-select:none}
+ 
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 20px;border-radius:var(--r-sm);font-size:14px;font-weight:600;transition:all .2s;cursor:pointer;border:none;white-space:nowrap}
+.btn-primary{background:var(--c-blue);color:#fff}
+.btn-primary:hover{background:#1e40af;transform:translateY(-1px);box-shadow:0 6px 20px rgba(29,78,216,.3)}
+.btn-orange{background:var(--c-orange);color:#fff}
+.btn-orange:hover{background:#c2410c;transform:translateY(-1px);box-shadow:0 6px 20px rgba(234,88,12,.3)}
+.btn-outline{background:transparent;color:var(--c-ink);border:1.5px solid var(--c-border)}
+.btn-outline:hover{border-color:var(--c-blue);color:var(--c-blue);background:var(--c-blue-light)}
+.btn-ghost{background:transparent;color:var(--c-ink2);padding:8px 14px}
+.btn-ghost:hover{background:rgba(0,0,0,.05);border-radius:var(--r-sm)}
+.btn-green{background:var(--c-green);color:#fff}
+.btn-green:hover{background:#047857;transform:translateY(-1px)}
+.btn-sm{padding:7px 14px;font-size:12px}
+.btn-lg{padding:13px 28px;font-size:15px}
+.btn-icon{width:36px;height:36px;padding:0;border-radius:var(--r-sm)}
+ 
+/* Form elements */
+.input{width:100%;padding:10px 14px;border:1.5px solid var(--c-border);border-radius:var(--r-sm);font-size:14px;color:var(--c-ink);background:#fff;outline:none;transition:border-color .2s}
+.input:focus{border-color:var(--c-blue);box-shadow:0 0 0 3px rgba(29,78,216,.08)}
+.input::placeholder{color:var(--c-muted)}
+.label{font-size:13px;font-weight:600;color:var(--c-ink2);margin-bottom:6px;display:block}
+.select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238892a4' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center}
+ 
+/* Cards */
+.card{background:#fff;border:1px solid var(--c-border);border-radius:var(--r-lg);overflow:hidden;transition:all .25s;box-shadow:var(--shadow-sm)}
+.card:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px)}
+.card-flat{background:#fff;border:1px solid var(--c-border);border-radius:var(--r-lg);padding:20px}
+ 
+/* Badges */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:var(--r-full);font-size:11px;font-weight:600}
+.badge-blue{background:var(--c-blue-light);color:var(--c-blue)}
+.badge-green{background:var(--c-green-light);color:var(--c-green)}
+.badge-orange{background:var(--c-orange-light);color:var(--c-orange)}
+.badge-gray{background:#f3f4f6;color:#4b5563}
+ 
+/* Nav */
+.nav{background:rgba(248,247,244,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--c-border);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.nav-logo{font-size:20px;font-weight:800;color:var(--c-ink);display:flex;align-items:center;gap:8px;cursor:pointer}
+.nav-logo-dot{color:var(--c-orange)}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-link{padding:7px 14px;border-radius:var(--r-sm);font-size:14px;font-weight:500;color:var(--c-ink2);cursor:pointer;transition:all .2s}
+.nav-link:hover,.nav-link.active{background:var(--c-blue-light);color:var(--c-blue)}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;flex-shrink:0}
+ 
+/* Stars */
+.stars{color:#f59e0b;font-size:13px;letter-spacing:-1px}
+ 
+/* Page container */
+.page{max-width:1200px;margin:0 auto;padding:0 24px}
+.page-wide{max-width:1400px;margin:0 auto;padding:0 24px}
+ 
+/* Section */
+.section{padding:64px 0}
+.section-title{font-family:'Lora',Georgia,serif;font-size:28px;font-weight:600;color:var(--c-ink);line-height:1.2}
+.section-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--c-blue);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.section-label::before{content:'';width:14px;height:2px;background:var(--c-blue);border-radius:9999px}
+ 
+/* Tabs */
+.tabs{display:flex;gap:4px;background:#f1f0ee;padding:4px;border-radius:var(--r-sm)}
+.tab{padding:7px 16px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;color:var(--c-muted)}
+.tab.active{background:#fff;color:var(--c-ink);box-shadow:var(--shadow-sm)}
+.tab:hover:not(.active){color:var(--c-ink)}
+ 
+/* Sidebar */
+.sidebar{width:260px;flex-shrink:0;background:#fff;border-right:1px solid var(--c-border);height:100%;overflow-y:auto}
+.sidebar-item{padding:12px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:background .2s;border-radius:var(--r-sm);margin:2px 8px}
+.sidebar-item:hover,.sidebar-item.active{background:var(--c-blue-light);color:var(--c-blue)}
+ 
+/* Chat */
+.chat-bubble{max-width:70%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.5}
+.chat-bubble.sent{background:var(--c-blue);color:#fff;border-bottom-right-radius:4px;margin-left:auto}
+.chat-bubble.recv{background:#fff;color:var(--c-ink);border:1px solid var(--c-border);border-bottom-left-radius:4px}
+ 
+/* Hostel image placeholder */
+.hostel-img{width:100%;aspect-ratio:4/3;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:48px}
+ 
+/* Loader */
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinner{width:32px;height:32px;border:3px solid var(--c-border);border-top-color:var(--c-blue);border-radius:50%;animation:spin .7s linear infinite}
+ 
+/* Fade in */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .4s ease both}
+ 
+/* Toast */
+@keyframes toastIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--c-ink);color:#fff;padding:12px 20px;border-radius:var(--r-md);font-size:13px;font-weight:500;z-index:999;animation:toastIn .3s ease;box-shadow:var(--shadow-xl);display:flex;align-items:center;gap:8px}
+ 
+/* Modal overlay */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;display:flex;align-items:center;justify-content:center;padding:24px}
+.modal{background:#fff;border-radius:var(--r-xl);padding:32px;max-width:460px;width:100%;box-shadow:var(--shadow-xl)}
+ 
+/* Profile tag */
+.profile-tag{padding:4px 10px;background:#f3f4f6;border-radius:var(--r-full);font-size:11px;font-weight:600;color:#4b5563}
+ 
+/* Empty state */
+.empty-state{text-align:center;padding:64px 24px;color:var(--c-muted)}
+.empty-state-icon{font-size:48px;margin-bottom:16px}
+ 
+/* Range input */
+input[type=range]{-webkit-appearance:none;height:4px;background:var(--c-border);border-radius:9999px;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--c-blue);cursor:pointer}
+ 
+/* Responsive */
+@media(max-width:768px){
+  .hide-mobile{display:none!important}
+  .col-3,.col-4{grid-template-columns:1fr!important}
+  .col-2{grid-template-columns:1fr!important}
+  .page,.page-wide{padding:0 16px}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect, useRef, useCallback } = React;
+ 
+// ─────────────────────────────────────────────
+// MOCK DATA
+// ─────────────────────────────────────────────
+const HOSTELS = [
+  { id:1, name:"The Loft Residence", location:"East Legon, Accra", distance:"1.2km from UG", price:950, rating:4.9, reviews:128, type:"En-suite", emoji:"🏢", gradient:"linear-gradient(135deg,#667eea22,#764ba222)", tags:["WiFi","Generator","Security","CCTV"], rooms:[{t:"Single",p:950,avail:3},{t:"Double",p:750,avail:2},{t:"Self-contained",p:1400,avail:1}], manager:"Kwame Asante", phone:"+233 24 123 4567", desc:"Premium student residence with modern amenities. Located walking distance from major universities with 24/7 security, high-speed WiFi, and backup power.", imgs:["🏢","🛏️","🚿","📚"] },
+  { id:2, name:"Verde Student Suites", location:"Ayeduase, Kumasi", distance:"0.6km from KNUST", price:620, rating:4.7, reviews:84, type:"Shared", emoji:"🏘️", gradient:"linear-gradient(135deg,#f6d36522,#fda08522)", tags:["Meal option","Study room","Laundry"], rooms:[{t:"Single",p:620,avail:5},{t:"Double",p:480,avail:4}], manager:"Ama Osei", phone:"+233 55 234 5678", desc:"Affordable and comfortable hostel with a study room and communal kitchen. A popular choice for KNUST students.", imgs:["🏘️","🍳","📖","🌿"] },
+  { id:3, name:"Skyline Halls", location:"Abeka Lapaz, Accra", distance:"Near UPeace", price:1200, rating:4.8, reviews:61, type:"Self-contained", emoji:"🏬", gradient:"linear-gradient(135deg,#84fab022,#8fd3f422)", tags:["Swimming pool","Parking","Mixed","Gym"], rooms:[{t:"Self-contained",p:1200,avail:2},{t:"Studio",p:1500,avail:1}], manager:"Kofi Darko", phone:"+233 27 345 6789", desc:"Luxury student accommodation with premium facilities including a swimming pool and gym.", imgs:["🏬","🏊","💪","🚗"] },
+  { id:4, name:"Campus Commons", location:"Dzorwulu, Accra", distance:"Near Ashesi", price:780, rating:4.5, reviews:97, type:"En-suite", emoji:"🏗️", gradient:"linear-gradient(135deg,#a18cd122,#fbc2eb22)", tags:["Kitchenette","Laundry","Studio"], rooms:[{t:"Studio",p:780,avail:4},{t:"Single",p:650,avail:6}], manager:"Efua Mensah", phone:"+233 20 456 7890", desc:"Modern student studios near Ashesi University with private kitchenettes.", imgs:["🏗️","🍽️","🛁","💻"] },
+  { id:5, name:"Summit View Hostel", location:"Cantonments, Accra", distance:"2km from UPSA", price:550, rating:4.3, reviews:203, type:"Shared", emoji:"🏨", gradient:"linear-gradient(135deg,#ffecd222,#fcb69f22)", tags:["WiFi","Security","Canteen"], rooms:[{t:"Single",p:550,avail:8},{t:"Double",p:420,avail:5}], manager:"Yaw Bonsu", phone:"+233 26 567 8901", desc:"Budget-friendly hostel popular with UPSA and IPS students. Great community vibe.", imgs:["🏨","🍽️","📡","🔒"] },
+  { id:6, name:"Harmony Residence", location:"Adenta, Accra", distance:"1.5km from GIMPA", price:700, rating:4.6, reviews:45, type:"En-suite", emoji:"🏠", gradient:"linear-gradient(135deg,#a1c4fd22,#c2e9fb22)", tags:["WiFi","Generator","AC","Security"], rooms:[{t:"Single",p:700,avail:3},{t:"Self-contained",p:1100,avail:2}], manager:"Akosua Boateng", phone:"+233 24 678 9012", desc:"Peaceful residence with air conditioning and reliable power supply.", imgs:["🏠","❄️","🌙","🌿"] },
+];
+ 
+const ROOMMATES = [
+  { id:1, name:"Abena Mensah", avatar:"👩🏾", level:"Year 2", dept:"Computer Science", university:"UG", budget:"GH₵800", tags:["Early riser","Non-smoker","Quiet hours","Gym"], bio:"CS student looking for a focused, clean roommate near campus.", match:97 },
+  { id:2, name:"Kofi Darko", avatar:"👨🏽", level:"Year 3", dept:"Engineering", university:"KNUST", budget:"GH₵600", tags:["Night owl","Music lover","Clean","Social"], bio:"Engineering student who loves music but keeps common areas clean.", match:91 },
+  { id:3, name:"Ama Asante", avatar:"👩🏿", level:"Year 1", dept:"Business Admin", university:"GIMPA", budget:"GH₵500", tags:["Introvert","Reader","Non-smoker","Tidiness"], bio:"First-year business student. Quiet, studious, very tidy.", match:88 },
+  { id:4, name:"Kwame Boateng", avatar:"👨🏾", level:"Year 4", dept:"Medicine", university:"UG Medical", budget:"GH₵1000", tags:["Irregular hours","Serious","Clean","No pets"], bio:"Final year med student. Very busy but respectful of shared spaces.", match:85 },
+  { id:5, name:"Yaa Ofori", avatar:"👩🏽", level:"Year 2", dept:"Economics", university:"UCC", budget:"GH₵650", tags:["Morning person","Cooking","Friendly","Pets ok"], bio:"Economics student who loves cooking. Very sociable and welcoming.", match:82 },
+  { id:6, name:"Nana Addo", avatar:"👨🏿", level:"Year 3", dept:"Law", university:"KNUST", budget:"GH₵750", tags:["Night owl","Social","Non-smoker","Gym"], bio:"Law student with a big social circle. Looking for someone equally outgoing.", match:79 },
+];
+ 
+const MESSAGES = {
+  1: [
+    { id:1, from:"them", text:"Hi! I saw your roommate request. Are you still looking?", time:"9:14 AM" },
+    { id:2, from:"me", text:"Yes I am! Are you near UG campus?", time:"9:15 AM" },
+    { id:3, from:"them", text:"Yes, East Legon area. Budget around GH₵800/month. What about you?", time:"9:16 AM" },
+    { id:4, from:"me", text:"Same budget! I prefer quiet hours during study time. Is that okay?", time:"9:17 AM" },
+    { id:5, from:"them", text:"Absolutely, I'm a CS student so I need quiet time too 😄", time:"9:18 AM" },
+  ],
+  2: [
+    { id:1, from:"them", text:"Hey! About the Verde hostel — is it still available?", time:"Yesterday" },
+    { id:2, from:"me", text:"I think so, I messaged the manager. Waiting to hear back.", time:"Yesterday" },
+    { id:3, from:"them", text:"Cool, let me know! The rooms looked really nice.", time:"Yesterday" },
+  ],
+  3: [
+    { id:1, from:"them", text:"I found a great hostel near campus for GH₵700/month.", time:"Monday" },
+    { id:2, from:"me", text:"That sounds great! What's it called?", time:"Monday" },
+    { id:3, from:"them", text:"Harmony Residence. They have AC and generator backup!", time:"Monday" },
+    { id:4, from:"me", text:"Oh nice! Can you send me the details?", time:"Monday" },
+  ],
+};
+ 
+const CHAT_USERS = [
+  { id:1, name:"Abena Mensah", avatar:"👩🏾", lastMsg:"Absolutely, I'm a CS student too 😄", time:"9:18 AM", unread:2 },
+  { id:2, name:"Kofi Darko", avatar:"👨🏽", lastMsg:"Cool, let me know!", time:"Yesterday", unread:0 },
+  { id:3, name:"Ama Asante", avatar:"👩🏿", lastMsg:"They have AC and generator backup!", time:"Monday", unread:1 },
+];
+ 
+// ─────────────────────────────────────────────
+// TOAST
+// ─────────────────────────────────────────────
+function Toast({ msg, onClose }) {
+  useEffect(() => { const t = setTimeout(onClose, 3000); return () => clearTimeout(t); }, []);
+  return <div className="toast">✓ {msg}</div>;
+}
+ 
+// ─────────────────────────────────────────────
+// NAV
+// ─────────────────────────────────────────────
+function Nav({ page, setPage, user, setUser }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const nav = [
+    { label:"Find Hostel", p:"listings" },
+    { label:"Find Roommate", p:"roommates" },
+  ];
+  return (
+    <nav className="nav">
+      <div className="nav-logo" onClick={() => setPage("home")}>
+        <span style={{background:"var(--c-ink)",color:"#fff",borderRadius:"8px",width:30,height:30,display:"flex",alignItems:"center",justifyContent:"center",fontSize:14}}>C</span>
+        CampusStay<span className="nav-logo-dot">.</span>
+      </div>
+      <div className="nav-links hide-mobile">
+        {nav.map(n => (
+          <div key={n.p} className={`nav-link ${page===n.p?"active":""}`} onClick={() => setPage(n.p)}>{n.label}</div>
+        ))}
+      </div>
+      <div style={{display:"flex",alignItems:"center",gap:8}}>
+        {user ? (
+          <>
+            <div className="nav-link" style={{cursor:"pointer"}} onClick={() => setPage("chat")}>💬 Chat</div>
+            <div className="nav-link" style={{cursor:"pointer"}} onClick={() => setPage(user.role==="manager"?"manager-dashboard":"student-dashboard")}>Dashboard</div>
+            <div style={{display:"flex",alignItems:"center",gap:8,cursor:"pointer"}} onClick={() => setUser(null)}>
+              <div className="avatar" style={{fontSize:18}}>{user.avatar}</div>
+              <span className="text-sm font-medium hide-mobile">{user.name.split(" ")[0]}</span>
+            </div>
+          </>
+        ) : (
+          <>
+            <button className="btn btn-ghost hide-mobile" onClick={() => setPage("login")}>Sign In</button>
+            <button className="btn btn-primary" onClick={() => setPage("signup")}>Get Started</button>
+          </>
+        )}
+      </div>
+    </nav>
+  );
+}
+ 
+// ─────────────────────────────────────────────
+// HOME PAGE
+// ─────────────────────────────────────────────
+function HomePage({ setPage }) {
+  const [loading, setLoading] = useState(false);
+  const [query, setQuery] = useState("");
+ 
+  const handleSearch = () => {
+    setLoading(true);
+    setTimeout(() => { setLoading(false); setPage("listings"); }, 900);
+  };
+ 
+  return (
+    <div>
+      {/* Hero */}
+      <div style={{background:"linear-gradient(135deg,#0f1623 0%,#1e3a5f 100%)",padding:"80px 24px 100px",textAlign:"center",position:"relative",overflow:"hidden"}}>
+        <div style={{position:"absolute",top:-100,right:-100,width:400,height:400,background:"radial-gradient(circle,rgba(59,130,246,.15),transparent 70%)",pointerEvents:"none"}}/>
+        <div style={{position:"absolute",bottom:-80,left:-80,width:300,height:300,background:"radial-gradient(circle,rgba(234,88,12,.1),transparent 70%)",pointerEvents:"none"}}/>
+        <div style={{position:"relative",maxWidth:700,margin:"0 auto"}}>
+          <div style={{display:"inline-flex",alignItems:"center",gap:6,background:"rgba(255,255,255,.1)",border:"1px solid rgba(255,255,255,.15)",borderRadius:"9999px",padding:"5px 14px",marginBottom:24}}>
+            <span style={{width:6,height:6,borderRadius:"50%",background:"#4ade80",display:"inline-block"}}/>
+            <span style={{fontSize:12,color:"rgba(255,255,255,.7)",fontWeight:600}}>6,200+ verified listings across Ghana</span>
+          </div>
+          <h1 style={{fontFamily:"'Lora',serif",fontSize:"clamp(2.2rem,5vw,3.4rem)",fontWeight:600,color:"#fff",lineHeight:1.1,marginBottom:20,letterSpacing:"-0.02em"}}>
+            Find your perfect<br/><em style={{fontStyle:"italic",fontWeight:300,color:"rgba(255,255,255,.7)"}}>student home</em>
+          </h1>
+          <p style={{fontSize:16,color:"rgba(255,255,255,.6)",marginBottom:40,lineHeight:1.7}}>Browse verified hostels, compare prices, and match with compatible roommates — all in one platform.</p>
+ 
+          {/* Search bar */}
+          <div style={{background:"#fff",borderRadius:"var(--r-xl)",padding:8,display:"flex",alignItems:"center",gap:8,boxShadow:"0 24px 64px rgba(0,0,0,.3)",flexWrap:"wrap"}}>
+            <div style={{flex:1,minWidth:160,padding:"8px 12px",textAlign:"left"}}>
+              <div className="label" style={{marginBottom:2,fontSize:11}}>University or City</div>
+              <input className="input" style={{border:"none",padding:0,fontSize:14,fontWeight:500}} placeholder="e.g. University of Ghana" value={query} onChange={e=>setQuery(e.target.value)} onKeyDown={e=>e.key==="Enter"&&handleSearch()}/>
+            </div>
+            <div style={{width:1,height:36,background:"var(--c-border)"}} className="hide-mobile"/>
+            <div style={{flex:1,minWidth:120,padding:"8px 12px",textAlign:"left"}} className="hide-mobile">
+              <div className="label" style={{marginBottom:2,fontSize:11}}>Room Type</div>
+              <select className="input select" style={{border:"none",padding:0,fontSize:14,fontWeight:500}}>
+                <option>Any type</option><option>Single</option><option>Double</option><option>Self-contained</option>
+              </select>
+            </div>
+            <div style={{width:1,height:36,background:"var(--c-border)"}} className="hide-mobile"/>
+            <div style={{flex:1,minWidth:120,padding:"8px 12px",textAlign:"left"}} className="hide-mobile">
+              <div className="label" style={{marginBottom:2,fontSize:11}}>Max Budget</div>
+              <select className="input select" style={{border:"none",padding:0,fontSize:14,fontWeight:500}}>
+                <option>Any price</option><option>Under GH₵500</option><option>GH₵500-800</option><option>GH₵800+</option>
+              </select>
+            </div>
+            <button className="btn btn-primary btn-lg" onClick={handleSearch} style={{borderRadius:"var(--r-md)",minWidth:120}}>
+              {loading ? <div className="spinner" style={{width:18,height:18,borderWidth:2}}/> : "🔍 Search"}
+            </button>
+          </div>
+ 
+          <div style={{display:"flex",gap:12,marginTop:20,justifyContent:"center",flexWrap:"wrap"}}>
+            {["Near KNUST","En-suite rooms","Under GH₵800","With WiFi"].map(t => (
+              <span key={t} onClick={() => setPage("listings")} style={{background:"rgba(255,255,255,.1)",border:"1px solid rgba(255,255,255,.2)",borderRadius:"9999px",padding:"5px 14px",fontSize:12,color:"rgba(255,255,255,.7)",cursor:"pointer",transition:"all .2s"}}
+                onMouseOver={e=>e.currentTarget.style.background="rgba(255,255,255,.2)"}
+                onMouseOut={e=>e.currentTarget.style.background="rgba(255,255,255,.1)"}>{t}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+ 
+      {/* Stats */}
+      <div style={{background:"var(--c-ink)",padding:"24px 24px"}}>
+        <div className="page" style={{display:"flex",justifyContent:"center",gap:48,flexWrap:"wrap"}}>
+          {[["6,200+","Verified Listings","🏠"],["40K+","Students Matched","👥"],["120","Universities","🎓"],["4.9★","Avg Rating","⭐"]].map(([n,l,i]) => (
+            <div key={l} style={{textAlign:"center"}}>
+              <div style={{fontSize:24,fontWeight:800,color:"#fff",lineHeight:1}}>{n}</div>
+              <div style={{fontSize:12,color:"rgba(255,255,255,.5)",marginTop:4}}>{l}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+ 
+      {/* Featured hostels */}
+      <div className="section page">
+        <div className="section-label">Featured Hostels</div>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end",marginBottom:32}}>
+          <h2 className="section-title">Handpicked, <em style={{fontStyle:"italic",fontWeight:400}}>verified</em> spaces</h2>
+          <button className="btn btn-outline" onClick={() => setPage("listings")}>View all →</button>
+        </div>
+        <div className="grid col-3" style={{gap:24}}>
+          {HOSTELS.slice(0,3).map((h,i) => (
+            <HostelCard key={h.id} hostel={h} setPage={setPage} style={{animationDelay:`${i*0.1}s`}}/>
+          ))}
+        </div>
+      </div>
+ 
+      {/* How it works */}
+      <div style={{background:"#fff",padding:"64px 0"}}>
+        <div className="page">
+          <div style={{textAlign:"center",marginBottom:48}}>
+            <div className="section-label" style={{justifyContent:"center"}}>How It Works</div>
+            <h2 className="section-title">Simple. Transparent. <em style={{fontStyle:"italic",fontWeight:400}}>Trusted.</em></h2>
+          </div>
+          <div className="grid col-4" style={{gap:24}}>
+            {[
+              {n:"01",icon:"🔍",t:"Search",d:"Enter your university or city and set your budget"},
+              {n:"02",icon:"📋",t:"Compare",d:"Browse verified listings with photos and real reviews"},
+              {n:"03",icon:"🤝",t:"Match",d:"Use our roommate finder to find your perfect flatmate"},
+              {n:"04",icon:"🏠",t:"Move In",d:"Book securely and receive a digital tenancy agreement"},
+            ].map(s => (
+              <div key={s.n} style={{textAlign:"center",padding:"28px 20px",background:"var(--c-bg)",borderRadius:"var(--r-lg)",border:"1px solid var(--c-border)",transition:"all .25s"}}
+                onMouseOver={e=>{ e.currentTarget.style.transform="translateY(-4px)";e.currentTarget.style.boxShadow="var(--shadow-lg)" }}
+                onMouseOut={e=>{ e.currentTarget.style.transform="translateY(0)";e.currentTarget.style.boxShadow="none" }}>
+                <div style={{width:52,height:52,borderRadius:"var(--r-sm)",background:"var(--c-blue)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 16px",fontSize:22}}>{s.icon}</div>
+                <div style={{fontSize:11,fontWeight:700,color:"var(--c-blue)",marginBottom:8}}>{s.n}</div>
+                <div style={{fontWeight:700,fontSize:15,marginBottom:8}}>{s.t}</div>
+                <div style={{fontSize:13,color:"var(--c-muted)",lineHeight:1.6}}>{s.d}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+ 
+      {/* Roommate CTA */}
+      <div style={{background:"var(--c-ink)",margin:"64px 24px",borderRadius:"var(--r-xl)",padding:"56px 48px",position:"relative",overflow:"hidden",maxWidth:1200,marginLeft:"auto",marginRight:"auto"}}>
+        <div style={{position:"absolute",top:-60,right:-60,width:300,height:300,background:"radial-gradient(circle,rgba(59,130,246,.2),transparent 70%)",pointerEvents:"none"}}/>
+        <div style={{position:"relative",display:"flex",alignItems:"center",justifyContent:"space-between",gap:32,flexWrap:"wrap"}}>
+          <div style={{flex:1,minWidth:260}}>
+            <div className="section-label" style={{color:"rgba(255,255,255,.4)"}}>Roommate Finder</div>
+            <h2 style={{fontFamily:"'Lora',serif",fontSize:28,fontWeight:600,color:"#fff",lineHeight:1.2,margin:"12px 0 16px"}}>Find someone you'll actually <em style={{fontStyle:"italic",fontWeight:300,color:"rgba(255,255,255,.6)"}}>like living with</em></h2>
+            <p style={{fontSize:14,color:"rgba(255,255,255,.5)",lineHeight:1.7,marginBottom:24}}>Our smart compatibility matching pairs you with students who share your schedule, lifestyle, and study habits.</p>
+            <button className="btn btn-orange btn-lg" onClick={() => setPage("roommates")}>Find My Roommate →</button>
+          </div>
+          <div style={{display:"flex",flexDirection:"column",gap:12,minWidth:280}}>
+            {ROOMMATES.slice(0,2).map(r => (
+              <div key={r.id} style={{background:"rgba(255,255,255,.06)",border:"1px solid rgba(255,255,255,.12)",borderRadius:"var(--r-md)",padding:16,display:"flex",alignItems:"center",gap:12,backdropFilter:"blur(8px)"}}>
+                <div className="avatar" style={{background:"linear-gradient(135deg,#667eea,#764ba2)",fontSize:20}}>{r.avatar}</div>
+                <div style={{flex:1}}>
+                  <div style={{fontWeight:600,color:"#fff",fontSize:14}}>{r.name}</div>
+                  <div style={{fontSize:12,color:"rgba(255,255,255,.5)"}}>{r.level} · {r.dept}</div>
+                </div>
+                <span style={{background:"rgba(74,222,128,.15)",border:"1px solid rgba(74,222,128,.3)",color:"#4ade80",fontSize:11,fontWeight:700,padding:"3px 10px",borderRadius:"9999px"}}>{r.match}% match</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+ 
+      {/* Footer */}
+      <footer style={{background:"var(--c-ink)",padding:"48px 24px 24px",color:"rgba(255,255,255,.5)",fontSize:13}}>
+        <div className="page" style={{display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:32,marginBottom:40}}>
+          <div>
+            <div style={{fontWeight:800,fontSize:18,color:"#fff",marginBottom:12}}>CampusStay<span style={{color:"var(--c-orange)"}}>.</span></div>
+            <p style={{maxWidth:240,lineHeight:1.7}}>The trusted student housing platform. Find your home, your roommate, your community.</p>
+          </div>
+          {[["Platform",["Browse Hostels","Find Roommates","Compare Prices","Universities"]],["Company",["About Us","Blog","Careers","Contact"]],["Support",["Help Center","Safety","Privacy Policy","Terms"]]].map(([h,links]) => (
+            <div key={h}>
+              <div style={{fontWeight:700,color:"rgba(255,255,255,.4)",fontSize:11,textTransform:"uppercase",letterSpacing:".08em",marginBottom:12}}>{h}</div>
+              {links.map(l => <div key={l} style={{marginBottom:8,cursor:"pointer"}} onMouseOver={e=>e.currentTarget.style.color="#fff"} onMouseOut={e=>e.currentTarget.style.color="rgba(255,255,255,.5)"}>{l}</div>)}
+            </div>
+          ))}
+        </div>
+        <div style={{borderTop:"1px solid rgba(255,255,255,.1)",paddingTop:20,display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:12}}>
+          <span>© 2025 CampusStay Inc. All rights reserved.</span>
+          <span>🇬🇭 Made in Ghana</span>
+        </div>
+      </footer>
+    </div>
+  );
+}
+ 
+// ─────────────────────────────────────────────
+// HOSTEL CARD
+// ─────────────────────────────────────────────
+function HostelCard({ hostel: h, setPage, compact }) {
+  const [saved, setSaved] = useState(false);
+  return (
+    <div className="card fade-up" style={{cursor:"pointer"}} onClick={() => setPage("hostel-detail", h)}>
+      <div style={{background:h.gradient,height:200,display:"flex",alignItems:"center",justifyContent:"center",fontSize:64,position:"relative"}}>
+        {h.emoji}
+        <button className="btn btn-icon" style={{position:"absolute",top:12,right:12,background:"rgba(255,255,255,.9)",backdropFilter:"blur(8px)"}}
+          onClick={e => { e.stopPropagation(); setSaved(!saved); }}>
+          <span style={{color:saved?"#ef4444":"#9ca3af",fontSize:16}}>{saved?"♥":"♡"}</span>
+        </button>
+        <span style={{position:"absolute",top:12,left:12,background:"rgba(255,255,255,.9)",borderRadius:"9999px",padding:"4px 10px",fontSize:11,fontWeight:700,display:"flex",alignItems:"center",gap:4}}>
+          <span style={{width:6,height:6,borderRadius:"50%",background:"#4ade80",display:"inline-block"}}/>Available
+        </span>
+      </div>
+      <div style={{padding:18}}>
+        <div style={{fontSize:12,color:"var(--c-muted)",marginBottom:6,display:"flex",alignItems:"center",gap:4}}>
+          📍 {h.location} · {h.distance}
+        </div>
+        <div style={{fontWeight:700,fontSize:16,marginBottom:8}}>{h.name}</div>
+        <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:14}}>
+          {h.tags.slice(0,3).map(t => <span key={t} className="badge badge-gray">{t}</span>)}
+        </div>
+        <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",paddingTop:14,borderTop:"1px solid var(--c-border)"}}>
+          <div>
+            <span style={{fontFamily:"'Lora',serif",fontSize:22,fontWeight:600}}>GH₵{h.price}</span>
+            <span style={{fontSize:12,color:"var(--c-muted)"}}>/month</span>
+          </div>
+          <div style={{display:"flex",alignItems:"center",gap:4,fontSize:13,fontWeight:600}}>
+            <span className="stars">★</span>{h.rating} <span style={{color:"var(--c-muted)",fontWeight:400}}>({h.reviews})</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+ 
+// ─────────────────────────────────────────────
+// LISTINGS PAGE
+// ─────────────────────────────────────────────
+function ListingsPage({ setPage, showToast }) {
+  const [loading, setLoading] = useState(true);
+  const [priceMax, setPriceMax] = useState(1500);
+  const [typeFilter, setTypeFilter] = useState("All");
+  const [sortBy, setSortBy] = useState("rating");
+  const [query, setQuery] = useState("");
+ 
+  useEffect(() => { const t = setTimeout(() => setLoading(false), 800); return () => clearTimeout(t); }, []);
+ 
+  const types = ["All","En-suite","Shared","Self-contained"];
+ 
+  const filtered = HOSTELS
+    .filter(h => h.price <= priceMax)
+    .filter(h => typeFilter === "All" || h.type === typeFilter)
+    .filter(h => !query || h.name.toLowerCase().includes(query.toLowerCase()) || h.location.toLowerCase().includes(query.toLowerCase()))
+    .sort((a,b) => sortBy==="price" ? a.price-b.price : sortBy==="rating" ? b.rating-a.rating : 0);
+ 
+  return (
+    <div style={{display:"flex",minHeight:"calc(100vh - 64px)"}}>
+      {/* Sidebar filters */}
+      <div style={{width:260,flexShrink:0,background:"#fff",borderRight:"1px solid var(--c-border)",padding:24,overflowY:"auto"}} className="hide-mobile">
+        <div style={{fontWeight:700,fontSize:15,marginBottom:20}}>Filters</div>
+ 
+        <div style={{marginBottom:24}}>
+          <label className="label">Search</label>
+          <input className="input" placeholder="Name or location..." value={query} onChange={e=>setQuery(e.target.value)}/>
+        </div>
+ 
+        <div style={{marginBottom:24}}>
+          <label className="label">Max Price: GH₵{priceMax}</label>
+          <input type="range" min={400} max={1500} step={50} value={priceMax} onChange={e=>setPriceMax(+e.target.value)} style={{width:"100%",marginTop:8}}/>
+          <div style={{display:"flex",justifyContent:"space-between",fontSize:11,color:"var(--c-muted)",marginTop:4}}>
+            <span>GH₵400</span><span>GH₵1500</span>
+          </div>
+        </div>
+ 
+        <div style={{marginBottom:24}}>
+          <label className="label">Room Type</label>
+          <div style={{display:"flex",flexDirection:"column",gap:8,marginTop:8}}>
+            {types.map(t => (
+              <label key={t} style={{display:"flex",alignItems:"center",gap:8,cursor:"pointer",fontSize:14}}>
+                <input type="radio" name="type" checked={typeFilter===t} onChange={() => setTypeFilter(t)} style={{accentColor:"var(--c-blue)"}}/>
+                {t}
+              </label>
+            ))}
+          </div>
+        </div>
+ 
+        <div>
+          <label className="label">Amenities</label>
+          <div style={{display:"flex",flexDirection:"column",gap:8,marginTop:8}}>
+            {["WiFi","Generator","Swimming Pool","AC","Parking","Gym"].map(a => (
+              <label key={a} style={{display:"flex",alignItems:"center",gap:8,cursor:"pointer",fontSize:14}}>
+                <input type="checkbox" style={{accentColor:"var(--c-blue)"}}/>
+                {a}
+              </label>
+            ))}
+          </div>
+        </div>
+      </div>
+ 
+      {/* Main content */}
+      <div style={{flex:1,padding:24,overflowY:"auto"}}>
+        <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:24,flexWrap:"wrap",gap:12}}>
+          <div>
+            <h1 style={{fontWeight:700,fontSize:20}}>{filtered.length} hostels found</h1>
+            <p style={{fontSize:13,color:"var(--c-muted)"}}>Showing verified listings</p>
+          </div>
+          <div style={{display:"flex",alignItems:"center",gap:8}}>
+            <span style={{fontSize:13,color:"var(--c-muted)"}}>Sort:</span>
+            <select className="input select" style={{width:"auto",padding:"8px 32px 8px 12px",fontSize:13}} value={sortBy} onChange={e=>setSortBy(e.target.value)}>
+              <option value="rating">Top rated</option>
+              <option value="price">Price: Low to high</option>
+            </select>
+          </div>
+        </div>
+ 
+        {loading ? (
+          <div style={{display:"flex",justifyContent:"center",padding:"80px 0"}}><div className="spinner"/></div>
+        ) : filtered.length === 0 ? (
+          <div className="empty-state">
+            <div className="empty-state-icon">🏚️</div>
+            <div style={{fontWeight:600,fontSize:16,marginBottom:8}}>No hostels found</div>
+            <div>Try adjusting your filters</div>
+          </div>
+        ) : (
+          <div className="grid" style={{gridTemplateColumns:"repeat(auto-fill,minmax(280px,1fr))",gap:24}}>
+            {filtered.map((h,i) => <HostelCard key={h.id} hostel={h} setPage={setPage}/>)}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+ 
+// ─────────────────────────────────────────────
+// HOSTEL DETAIL PAGE
+// ─────────────────────────────────────────────
+function HostelDetailPage({ hostel: h, setPage, showToast, user }) {
+  const [selRoom, setSelRoom] = useState(null);
+  const [activeImg, setActiveImg] = useState(0);
+  const [contactOpen, setContactOpen] = useState(false);
+ 
+  if (!h) { setPage("listings"); return null; }
+ 
+  return (
+    <div className="page" style={{padding:"32px 24px"}}>
+      {/* Back */}
+      <button className="btn btn-ghost" onClick={() => setPage("listings")} style={{marginBottom:20}}>← Back to listings</button>
+ 
+      {/* Image gallery */}
+      <div style={{display:"grid",gridTemplateColumns:"2fr 1fr",gap:12,marginBottom:32,borderRadius:"var(--r-xl)",overflow:"hidden",height:340}} className="hide-mobile-grid">
+        <div style={{background:h.gradient,display:"flex",alignItems:"center",justifyContent:"center",fontSize:96,cursor:"pointer"}} onClick={() => setActiveImg(0)}>{h.imgs[activeImg]}</div>
+        <div style={{display:"grid",gridTemplateRows:"1fr 1fr",gap:12}}>
+          {h.imgs.slice(1,3).map((img,i) => (
+            <div key={i} style={{background:h.gradient,display:"flex",alignItems:"center",justifyContent:"center",fontSize:48,cursor:"pointer",opacity:activeImg===i+1?1:0.7,transition:"opacity .2s"}} onClick={() => setActiveImg(i+1)}>{img}</div>
+          ))}
+        </div>
+      </div>
+      {/* Mobile single image */}
+      <div style={{background:h.gradient,display:"none",alignItems:"center",justifyContent:"center",fontSize:80,borderRadius:"var(--r-lg)",height:240,marginBottom:24}} className="mobile-img">{h.emoji}</div>
+ 
+      <div style={{display:"grid",gridTemplateColumns:"2fr 1fr",gap:32,alignItems:"start"}} className="detail-grid">
+        {/* Left col */}
+        <div>
+          <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",marginBottom:16,flexWrap:"wrap",gap:12}}>
+            <div>
+              <h1 style={{fontFamily:"'Lora',serif",fontSize:26,fontWeight:600,marginBottom:6}}>{h.name}</h1>
+              <div style={{display:"flex",alignItems:"center",gap:8,fontSize:14,color:"var(--c-muted)"}}>
+                📍 {h.location} &nbsp;·&nbsp; {h.distance}
+                &nbsp;·&nbsp; <span className="stars">★</span><span style={{fontWeight:600,color:"var(--c-ink)"}}>{h.rating}</span> ({h.reviews} reviews)
+              </div>
+            </div>
+          </div>
+ 
+          <p style={{fontSize:14,color:"var(--c-ink2)",lineHeight:1.8,marginBottom:24}}>{h.desc}</p>
+ 
+          {/* Amenities */}
+          <div style={{marginBottom:28}}>
+            <h3 style={{fontWeight:700,fontSize:16,marginBottom:14}}>Amenities</h3>
+            <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
+              {h.tags.map(t => (
+                <div key={t} style={{padding:"8px 16px",background:"var(--c-bg)",border:"1px solid var(--c-border)",borderRadius:"var(--r-sm)",fontSize:13,fontWeight:500}}>✓ {t}</div>
+              ))}
+            </div>
+          </div>
+ 
+          {/* Room types */}
+          <div>
+            <h3 style={{fontWeight:700,fontSize:16,marginBottom:14}}>Available Rooms</h3>
+            <div style={{display:"flex",flexDirection:"column",gap:12}}>
+              {h.rooms.map(r => (
+                <div key={r.t} style={{border:`2px solid ${selRoom===r.t?"var(--c-blue)":"var(--c-border)"}`,borderRadius:"var(--r-md)",padding:18,display:"flex",alignItems:"center",justifyContent:"space-between",cursor:"pointer",transition:"all .2s",background:selRoom===r.t?"var(--c-blue-light)":"#fff"}}
+                  onClick={() => setSelRoom(r.t)}>
+                  <div>
+                    <div style={{fontWeight:700,fontSize:15,marginBottom:4}}>{r.t} Room</div>
+                    <div style={{fontSize:13,color:"var(--c-muted)"}}>{r.avail} room{r.avail!==1?"s":""} available</div>
+                  </div>
+                  <div style={{textAlign:"right"}}>
+                    <div style={{fontFamily:"'Lora',serif",fontSize:22,fontWeight:600,color:selRoom===r.t?"var(--c-blue)":"var(--c-ink)"}}>GH₵{r.p}</div>
+                    <div style={{fontSize:12,color:"var(--c-muted)"}}>per month</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+ 
+        {/* Right: booking card */}
+        <div style={{background:"#fff",border:"1px solid var(--c-border)",borderRadius:"var(--r-xl)",padding:24,boxShadow:"var(--shadow-lg)",position:"sticky",top:80}}>
+          <div style={{marginBottom:20}}>
+            <div style={{fontFamily:"'Lora',serif",fontSize:28,fontWeight:600}}>GH₵{selRoom ? h.rooms.find(r=>r.t===selRoom)?.p : h.price}</div>
+            <div style={{fontSize:13,color:"var(--c-muted)"}}>per month · {selRoom||"Select a room type"}</div>
+          </div>
+ 
+          {!selRoom && <div style={{background:"#fff8e1",border:"1px solid #fcd34d",borderRadius:"var(--r-sm)",padding:"10px 14px",fontSize:13,marginBottom:16,color:"#92400e"}}>👆 Select a room type above</div>}
+ 
+          <button className="btn btn-primary w-full btn-lg" style={{marginBottom:10,width:"100%",justifyContent:"center"}}
+            onClick={() => { if(!selRoom){showToast("Please select a room type first");return;} if(!user){setPage("login");return;} showToast(`Booking request sent for ${selRoom} room!`); }}>
+            Select Room & Book
+          </button>
+          <button className="btn btn-outline w-full" style={{width:"100%",justifyContent:"center"}} onClick={() => setContactOpen(true)}>
+            📞 Contact Manager
+          </button>
+ 
+          <div style={{marginTop:20,paddingTop:20,borderTop:"1px solid var(--c-border)"}}>
+            <div style={{fontWeight:700,fontSize:13,marginBottom:12}}>Managed by</div>
+            <div style={{display:"flex",alignItems:"center",gap:12}}>
+              <div className="avatar" style={{background:"linear-gradient(135deg,#667eea,#764ba2)",fontSize:16}}>{h.manager[0]}</div>
+              <div>
+                <div style={{fontWeight:600,fontSize:14}}>{h.manager}</div>
+                <div style={{fontSize:12,color:"var(--c-muted)"}}>{h.phone}</div>
+              </div>
+            </div>
+          </div>
+ 
+          <div style={{marginTop:16,background:"var(--c-green-light)",borderRadius:"var(--r-sm)",padding:12,fontSize:12,color:"var(--c-green)",fontWeight:500}}>
+            ✓ Verified landlord · Secure payment · No hidden fees
+          </div>
+        </div>
+      </div>
+ 
+      {/* Contact modal */}
+      {contactOpen && (
+        <div className="modal-overlay" onClick={() => setContactOpen(false)}>
+          <div className="modal" onClick={e => e.stopPropagation()}>
+            <div style={{fontWeight:700,fontSize:18,marginBottom:4}}>Contact Manager</div>
+            <div style={{fontSize:13,color:"var(--c-muted)",marginBottom:20}}>Send a message to {h.manager}</div>
+            <div style={{marginBottom:16}}>
+              <label className="label">Your Message</label>
+              <textarea className="input" rows={4} placeholder={`Hi ${h.manager}, I'm interested in your hostel...`} style={{resize:"vertical"}}/>
+            </div>
+            <div style={{display:"flex",gap:10}}>
+              <button className="btn btn-outline" style={{flex:1}} onClick={() => setContactOpen(false)}>Cancel</button>
+              <button className="btn btn-primary" style={{flex:1}} onClick={() => { setContactOpen(false); showToast("Message sent to manager!"); }}>Send Message</button>
+            </div>
+          </div>
+        </div>
+      )}
+ 
+      <style>{`.detail-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 32px; } @media(max-width:768px){ .detail-grid { grid-template-columns: 1fr; } .hide-mobile-grid { display: none !important; } .mobile-img { display: flex !important; } }`}</style>
+    </div>
+  );
+}
+ 
+// ─────────────────────────────────────────────
+// ROOMMATE PAGE
+// ─────────────────────────────────────────────
+function RoommatePage({ setPage, showToast, user }) {
+  const [loading, setLoading] = useState(true);
+  const [budget, setBudget] = useState("All");
+  const [uni, setUni] = useState("All");
+  const [requests, setRequests] = useState([]);
+ 
+  useEffect(() => { const t = setTimeout(() => setLoading(false), 700); return () => clearTimeout(t); }, []);
+ 
+  const unis = ["All","UG","KNUST","GIMPA","UCC"];
+  const budgets = ["All","Under GH₵600","GH₵600-800","GH₵800+"];
+ 
+  const filtered = ROOMMATES.filter(r => uni==="All" || r.university===uni);
+ 
+  return (
+    <div className="page" style={{padding:"32px 24px"}}>
+      <div style={{marginBottom:32}}>
+        <div className="section-label">Roommate Finder</div>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end",flexWrap:"wrap",gap:16}}>
+          <div>
+            <h1 style={{fontFamily:"'Lora',serif",fontSize:28,fontWeight:600}}>Find your perfect flatmate</h1>
+            <p style={{fontSize:14,color:"var(--c-muted)",marginTop:6}}>Smart compatibility matching for student life</p>
+          </div>
+          <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
+            <select className="input select" style={{width:"auto",fontSize:13}} value={uni} onChange={e=>setUni(e.target.value)}>
+              {unis.map(u => <option key={u}>{u}</option>)}
+            </select>
+            <select className="input select" style={{width:"auto",fontSize:13}} value={budget} onChange={e=>setBudget(e.target.value)}>
+              {budgets.map(b => <option key={b}>{b}</option>)}
+            </select>
+          </div>
+        </div>
+      </div>
+ 
+      {loading ? (
+        <div style={{display:"flex",justifyContent:"center",padding:80}}><div className="spinner"/></div>
+      ) : (
+        <div className="grid" style={{gridTemplateColumns:"repeat(auto-fill,minmax(300px,1fr))",gap:20}}>
+          {filtered.map(r => (
+            <div key={r.id} className="card-flat fade-up" style={{transition:"all .25s"}}
+              onMouseOver={e=>{e.currentTarget.style.boxShadow="var(--shadow-lg)";e.currentTarget.style.transform="translateY(-4px)"}}
+              onMouseOut={e=>{e.currentTarget.style.boxShadow="none";e.currentTarget.style.transform="translateY(0)"}}>
+              <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",marginBottom:14}}>
+                <div style={{display:"flex",alignItems:"center",gap:12}}>
+                  <div className="avatar" style={{width:48,height:48,fontSize:24,background:"linear-gradient(135deg,#667eea,#764ba2)"}}>{r.avatar}</div>
+                  <div>
+                    <div style={{fontWeight:700,fontSize:15}}>{r.name}</div>
+                    <div style={{fontSize:12,color:"var(--c-muted)"}}>{r.level} · {r.dept}</div>
+                  </div>
+                </div>
+                <span style={{background:"var(--c-green-light)",color:"var(--c-green)",fontSize:11,fontWeight:700,padding:"3px 10px",borderRadius:"9999px"}}>{r.match}% match</span>
+              </div>
+ 
+              <p style={{fontSize:13,color:"var(--c-ink2)",lineHeight:1.6,marginBottom:14}}>{r.bio}</p>
+ 
+              <div style={{display:"flex",gap:4,flexWrap:"wrap",marginBottom:14}}>
+                {r.tags.map(t => <span key={t} className="profile-tag">{t}</span>)}
+              </div>
+ 
+              <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",paddingTop:14,borderTop:"1px solid var(--c-border)"}}>
+                <div>
+                  <div style={{fontSize:11,color:"var(--c-muted)",marginBottom:2}}>Budget</div>
+                  <div style={{fontWeight:700,fontSize:15}}>{r.budget}<span style={{fontSize:11,color:"var(--c-muted)"}}>/mo</span></div>
+                </div>
+                <div style={{display:"flex",gap:8}}>
+                  <button className="btn btn-outline btn-sm" onClick={() => {
+                    if(!user){setPage("login");return;}
+                    setPage("chat");
+                    showToast(`Opening chat with ${r.name}`);
+                  }}>💬 Chat</button>
+                  <button className={`btn btn-sm ${requests.includes(r.id)?"btn-green":"btn-primary"}`}
+                    onClick={() => {
+                      if(!user){setPage("login");return;}
+                      if(!requests.includes(r.id)){
+                        setRequests([...requests,r.id]);
+                        showToast(`Roommate request sent to ${r.name}!`);
+                      }
+                    }}>
+                    {requests.includes(r.id)?"✓ Requested":"Request"}
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+ 
+// ─────────────────────────────────────────────
+// LOGIN PAGE
+// ─────────────────────────────────────────────
+function LoginPage({ setPage, setUser, showToast }) {
+  const [email, setEmail] = useState("");
+  const [pass, setPass] = useState("");
+  const [role, setRole] = useState("student");
+  const [loading, setLoading] = useState(false);
+  const [err, setErr] = useState("");
+ 
+  const handleLogin = () => {
+    if(!email||!pass){setErr("Please fill in all fields");return;}
+    setLoading(true); setErr("");
+    setTimeout(() => {
+      setLoading(false);
+      const u = role==="student"
+        ? { name:"Abena Mensah", avatar:"👩🏾", email, role:"student" }
+        : { name:"Kwame Asante", avatar:"👨🏾", email, role:"manager" };
+      setUser(u);
+      showToast(`Welcome back, ${u.name.split(" ")[0]}!`);
+      setPage(role==="student"?"student-dashboard":"manager-dashboard");
+    }, 1200);
+  };
+ 
+  return (
+    <div style={{minHeight:"calc(100vh - 64px)",display:"flex",alignItems:"center",justifyContent:"center",padding:24}}>
+      <div style={{width:"100%",maxWidth:420}}>
+        <div style={{textAlign:"center",marginBottom:32}}>
+          <div style={{fontWeight:800,fontSize:24,marginBottom:6}}>Welcome back 👋</div>
+          <div style={{fontSize:14,color:"var(--c-muted)"}}>Sign in to your CampusStay account</div>
+        </div>
+ 
+        <div className="card-flat" style={{boxShadow:"var(--shadow-lg)"}}>
+          <div className="tabs" style={{marginBottom:24}}>
+            <div className={`tab ${role==="student"?"active":""}`} style={{flex:1,textAlign:"center"}} onClick={()=>setRole("student")}>Student</div>
+            <div className={`tab ${role==="manager"?"active":""}`} style={{flex:1,textAlign:"center"}} onClick={()=>setRole("manager")}>Manager</div>
+          </div>
+ 
+          {err && <div style={{background:"#fef2f2",border:"1px solid #fecaca",borderRadius:"var(--r-sm)",padding:"10px 14px",fontSize:13,color:"var(--c-red)",marginBottom:16}}>{err}</div>}
+ 
+          <div style={{marginBottom:16}}>
+            <label className="label">Email Address</label>
+            <input className="input" type="email" placeholder="you@university.edu.gh" value={email} onChange={e=>setEmail(e.target.value)}/>
+          </div>
+          <div style={{marginBottom:8}}>
+            <label className="label">Password</label>
+            <input className="input" type="password" placeholder="••••••••" value={pass} onChange={e=>setPass(e.target.value)} onKeyDown={e=>e.key==="Enter"&&handleLogin()}/>
+          </div>
+          <div style={{textAlign:"right",marginBottom:20}}>
+            <span style={{fontSize:13,color:"var(--c-blue)",cursor:"pointer",fontWeight:500}}>Forgot password?</span>
+          </div>
+          <button className="btn btn-primary" style={{width:"100%",justifyContent:"center",padding:"13px"}} onClick={handleLogin} disabled={loading}>
+            {loading ? <div className="spinner" style={{width:18,height:18,borderWidth:2}}/> : "Sign In"}
+          </button>
+ 
+          <div style={{textAlign:"center",marginTop:20,fontSize:13,color:"var(--c-muted)"}}>
+            Don't have an account? <span style={{color:"var(--c-blue)",fontWeight:600,cursor:"pointer"}} onClick={()=>setPage("signup")}>Sign up free</span>
+          </div>
+ 
+          <div style={{margin:"20px 0",display:"flex",alignItems:"center",gap:12}}>
+            <div style={{flex:1,height:1,background:"var(--c-border)"}}/>
+            <span style={{fontSize:11,color:"var(--c-muted)",fontWeight:500}}>OR CONTINUE WITH</span>
+            <div style={{flex:1,height:1,background:"var(--c-border)"}}/>
+          </div>
+ 
+          <div style={{display:"flex",gap:10}}>
+            {["🌐 Google","🎓 Student ID"].map(s => (
+              <button key={s} className="btn btn-outline" style={{flex:1,justifyContent:"center",fontSize:13}} onClick={handleLogin}>{s}</button>
+            ))}
+          </div>
+        </div>
+ 
+        <div style={{textAlign:"center",marginTop:20,fontSize:12,color:"var(--c-muted)"}}>
+          <span style={{fontSize:11,marginRight:4}}>🔒</span>
+          Secured with 256-bit encryption. We never share your data.
+        </div>
+      </div>
+    </div>
+  );
+}
+ 
+// ─────────────────────────────────────────────
+// SIGNUP PAGE
+// ─────────────────────────────────────────────
+function SignupPage({ setPage, setUser, showToast }) {
+  const [step, setStep] = useState(1);
+  const [role, setRole] = useState("student");
+  const [form, setForm] = useState({ name:"", email:"", pass:"", uni:"", dept:"", year:"" });
+  const [loading, setLoading] = useState(false);
+ 
+  const update = (k,v) => setForm({...form,[k]:v});
+ 
+  const handleSignup = () => {
+    setLoading(true);
+    setTimeout(() => {
+      setLoading(false);
+      const u = { name:form.name||"New Student", avatar:"🧑", email:form.email, role };
+      setUser(u);
+      showToast("Account created successfully! 🎉");
+      setPage(role==="student"?"student-dashboard":"manager-dashboard");
+    }, 1400);
+  };
+ 
+  return (
+    <div style={{minHeight:"calc(100vh - 64px)",display:"flex",alignItems:"center",justifyContent:"center",padding:24}}>
+      <div style={{width:"100%",maxWidth:440}}>
+        <div style={{textAlign:"center",marginBottom:32}}>
+          <div style={{fontWeight:800,fontSize:24,marginBottom:6}}>Create your account ✨</div>
+          <div style={{fontSize:14,color:"var(--c-muted)"}}>Join 40,000+ students on CampusStay</div>
+        </div>
+ 
+        {/* Progress */}
+        <div style={{display:"flex",gap:8,marginBottom:24}}>
+          {[1,2,3].map(s => (
+            <div key={s} style={{flex:1,height:4,borderRadius:9999,background:step>=s?"var(--c-blue)":"var(--c-border)",transition:"background .3s"}}/>
+          ))}
+        </div>
+ 
+        <div className="card-flat" style={{boxShadow:"var(--shadow-lg)"}}>
+          {step===1 && (
+            <div className="fade-up">
+              <div style={{fontWeight:700,fontSize:16,marginBottom:4}}>Step 1: Choose your role</div>
+              <div style={{fontSize:13,color:"var(--c-muted)",marginBottom:20}}>Are you a student or a hostel manager?</div>
+              <div style={{display:"flex",gap:12,marginBottom:24}}>
+                {[["student","🎓","I'm a Student","Find hostels & roommates"],["manager","🏠","I'm a Manager","List and manage hostels"]].map(([r,icon,t,d]) => (
+                  <div key={r} style={{flex:1,border:`2px solid ${role===r?"var(--c-blue)":"var(--c-border)"}`,borderRadius:"var(--r-md)",padding:18,cursor:"pointer",textAlign:"center",background:role===r?"var(--c-blue-light)":"#fff",transition:"all .2s"}} onClick={()=>setRole(r)}>
+                    <div style={{fontSize:28,marginBottom:8}}>{icon}</div>
+                    <div style={{fontWeight:700,fontSize:14,marginBottom:4}}>{t}</div>
+                    <div style={{fontSize:11,color:"var(--c-muted)"}}>{d}</div>
+                  </div>
+                ))}
+              </div>
+              <button className="btn btn-primary" style={{width:"100%",justifyContent:"center"}} onClick={()=>setStep(2)}>Continue →</button>
+            </div>
+          )}
+ 
+          {step===2 && (
+            <div className="fade-up">
+              <div style={{fontWeight:700,fontSize:16,marginBottom:4}}>Step 2: Your details</div>
+              <div style={{fontSize:13,color:"var(--c-muted)",marginBottom:20}}>Tell us a bit about yourself</div>
+              <div style={{display:"flex",flexDirection:"column",gap:14}}>
+                <div><label className="label">Full Name</label><input className="input" placeholder="Abena Mensah" value={form.name} onChange={e=>update("name",e.target.value)}/></div>
+                <div><label className="label">Email</label><input className="input" type="email" placeholder="abena@ug.edu.gh" value={form.email} onChange={e=>update("email",e.target.value)}/></div>
+                <div><label className="label">Password</label><input className="input" type="password" placeholder="Min. 8 characters" value={form.pass} onChange={e=>update("pass",e.target.value)}/></div>
+                {role==="student" && <>
+                  <div><label className="label">University</label>
+                    <select className="input select" value={form.uni} onChange={e=>update("uni",e.target.value)}>
+                      <option value="">Select university</option>
+                      <option>University of Ghana</option><option>KNUST</option><option>GIMPA</option><option>UCC</option><option>Ashesi</option>
+                    </select>
+                  </div>
+                  <div className="grid col-2" style={{gap:12}}>
+                    <div><label className="label">Department</label><input className="input" placeholder="e.g. Computer Science" value={form.dept} onChange={e=>update("dept",e.target.value)}/></div>
+                    <div><label className="label">Year</label>
+                      <select className="input select" value={form.year} onChange={e=>update("year",e.target.value)}>
+                        <option value="">Year</option><option>Year 1</option><option>Year 2</option><option>Year 3</option><option>Year 4</option>
+                      </select>
+                    </div>
+                  </div>
+                </>}
+              </div>
+              <div style={{display:"flex",gap:10,marginTop:20}}>
+                <button className="btn btn-outline" style={{flex:1,justifyContent:"center"}} onClick={()=>setStep(1)}>← Back</button>
+                <button className="btn btn-primary" style={{flex:1,justifyContent:"center"}} onClick={()=>setStep(3)}>Continue →</button>
+              </div>
+            </div>
+          )}
+ 
+          {step===3 && (
+            <div className="fade-up">
+              <div style={{fontWeight:700,fontSize:16,marginBottom:4}}>Step 3: Almost done!</div>
+              <div style={{fontSize:13,color:"var(--c-muted)",marginBottom:20}}>Verify your student status</div>
+              <div style={{background:"var(--c-bg)",border:"2px dashed var(--c-border)",borderRadius:"var(--r-md)",padding:"32px 20px",textAlign:"center",marginBottom:20,cursor:"pointer"}}
+                onMouseOver={e=>e.currentTarget.style.borderColor="var(--c-blue)"}
+                onMouseOut={e=>e.currentTarget.style.borderColor="var(--c-border)"}>
+                <div style={{fontSize:32,marginBottom:8}}>📄</div>
+                <div style={{fontWeight:600,marginBottom:4}}>Upload Student ID</div>
+                <div style={{fontSize:12,color:"var(--c-muted)"}}>PNG, JPG or PDF · Max 5MB</div>
+              </div>
+              <div style={{background:"var(--c-green-light)",borderRadius:"var(--r-sm)",padding:"10px 14px",fontSize:13,color:"var(--c-green)",marginBottom:20}}>
+                ✓ Your data is encrypted and secure. We'll verify within 24 hours.
+              </div>
+              <div style={{display:"flex",gap:10}}>
+                <button className="btn btn-outline" style={{flex:1,justifyContent:"center"}} onClick={()=>setStep(2)}>← Back</button>
+                <button className="btn btn-primary" style={{flex:1,justifyContent:"center"}} onClick={handleSignup} disabled={loading}>
+                  {loading?<div className="spinner" style={{width:18,height:18,borderWidth:2}}/>:"Create Account 🎉"}
+                </button>
+              </div>
+            </div>
+          )}
+ 
+          <div style={{textAlign:"center",marginTop:16,fontSize:13,color:"var(--c-muted)"}}>
+            Already have an account? <span style={{color:"var(--c-blue)",fontWeight:600,cursor:"pointer"}} onClick={()=>setPage("login")}>Sign in</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+ 
+// ─────────────────────────────────────────────
+// STUDENT DASHBOARD
+// ─────────────────────────────────────────────
+function StudentDashboard({ user, setPage, showToast }) {
+  const [activeTab, setActiveTab] = useState("overview");
+  const saved = HOSTELS.slice(0,3);
+  const requests = ROOMMATES.slice(0,2);
+ 
+  return (
+    <div style={{display:"flex",minHeight:"calc(100vh - 64px)"}}>
+      {/* Sidebar */}
+      <div style={{width:220,flexShrink:0,background:"#fff",borderRight:"1px solid var(--c-border)",padding:"20px 12px"}} className="hide-mobile">
+        <div style={{padding:"8px 12px",marginBottom:16}}>
+          <div style={{display:"flex",alignItems:"center",gap:10}}>
+            <div className="avatar" style={{fontSize:22}}>{user?.avatar||"🧑"}</div>
+            <div>
+              <div style={{fontWeight:700,fontSize:14}}>{user?.name?.split(" ")[0]||"Student"}</div>
+              <div style={{fontSize:11,color:"var(--c-muted)"}}>Student</div>
+            </div>
+          </div>
+        </div>
+        {[["overview","📊","Overview"],["saved","🏠","Saved Hostels"],["requests","👥","Roommate Requests"],["profile","⚙️","Profile Settings"]].map(([id,icon,label]) => (
+          <div key={id} className={`sidebar-item ${activeTab===id?"active":""}`} onClick={()=>setActiveTab(id)}>
+            <span style={{fontSize:16}}>{icon}</span>
+            <span style={{fontSize:14,fontWeight:500}}>{label}</span>
+          </div>
+        ))}
+        <div className="sidebar-item" onClick={() => setPage("chat")}>
+          <span style={{fontSize:16}}>💬</span><span style={{fontSize:14,fontWeight:500}}>Messages</span>
+          <span style={{marginLeft:"auto",background:"var(--c-blue)",color:"#fff",borderRadius:"9999px",fontSize:10,fontWeight:700,padding:"1px 7px"}}>3</span>
+        </div>
+      </div>
+ 
+      {/* Content */}
+      <div style={{flex:1,padding:28,overflowY:"auto",background:"var(--c-bg)"}}>
+        {activeTab==="overview" && (
+          <div className="fade-up">
+            <h1 style={{fontWeight:700,fontSize:22,marginBottom:4}}>Good morning, {user?.name?.split(" ")[0]||"Student"} 👋</h1>
+            <p style={{fontSize:14,color:"var(--c-muted)",marginBottom:28}}>Here's what's happening with your housing search.</p>
+ 
+            {/* Stats */}
+            <div className="grid col-4" style={{gap:16,marginBottom:28}}>
+              {[["3","Saved Hostels","🏠","blue"],["2","Roommate Requests","👥","orange"],["1","Active Booking","📋","green"],["5","New Messages","💬","blue"]].map(([n,l,i,c]) => (
+                <div key={l} style={{background:"#fff",border:"1px solid var(--c-border)",borderRadius:"var(--r-md)",padding:20}}>
+                  <div style={{fontSize:24,marginBottom:8}}>{i}</div>
+                  <div style={{fontFamily:"'Lora',serif",fontSize:28,fontWeight:600,lineHeight:1,marginBottom:4}}>{n}</div>
+                  <div style={{fontSize:13,color:"var(--c-muted)"}}>{l}</div>
+                </div>
+              ))}
+            </div>
+ 
+            {/* Quick actions */}
+            <div style={{background:"#fff",border:"1px solid var(--c-border)",borderRadius:"var(--r-lg)",padding:20,marginBottom:20}}>
+              <div style={{fontWeight:700,marginBottom:16}}>Quick Actions</div>
+              <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
+                <button className="btn btn-primary btn-sm" onClick={()=>setPage("listings")}>🔍 Search Hostels</button>
+                <button className="btn btn-orange btn-sm" onClick={()=>setPage("roommates")}>👥 Find Roommate</button>
+                <button className="btn btn-outline btn-sm" onClick={()=>setPage("chat")}>💬 View Messages</button>
+                <button className="btn btn-outline btn-sm" onClick={()=>showToast("Profile updated!")}>⚙️ Edit Profile</button>
+              </div>
+            </div>
+ 
+            {/* Recommended */}
+            <div style={{background:"#fff",border:"1px solid var(--c-border)",borderRadius:"var(--r-lg)",padding:20}}>
+              <div style={{fontWeight:700,marginBottom:16}}>Recommended for You</div>
+              <div style={{display:"flex",flexDirection:"column",gap:12}}>
+                {HOSTELS.slice(0,3).map(h => (
+                  <div key={h.id} style={{display:"flex",alignItems:"center",gap:14,padding:"12px 0",borderBottom:"1px solid var(--c-border)"}}>
+                    <div style={{width:56,height:56,borderRadius:"var(--r-sm)",background:h.gradient,display:"flex",alignItems:"center",justifyContent:"center",fontSize:24,flexShrink:0}}>{h.emoji}</div>
+                    <div style={{flex:1,minWidth:0}}>
+                      <div style={{fontWeight:600,fontSize:14,marginBottom:2}}>{h.name}</div>
+                      <div style={{fontSize:12,color:"var(--c-muted)"}}>{h.location}</div>
+                    </div>
+                    <div style={{textAlign:"right",flexShrink:0}}>
+                      <div style={{fontWeight:700,fontSize:15}}>GH₵{h.price}</div>
+                      <button className="btn btn-primary btn-sm" style={{marginTop:4}} onClick={()=>setPage("hostel-detail",h)}>View</button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+ 
+        {activeTab==="saved" && (
+          <div className="fade-up">
+            <h1 style={{fontWeight:700,fontSize:22,marginBottom:20}}>Saved Hostels</h1>
+            <div className="grid" style={{gridTemplateColumns:"repeat(auto-fill,minmax(280px,1fr))",gap:20}}>
+              {saved.map(h => <HostelCard key={h.id} hostel={h} setPage={setPage}/>)}
+            </div>
+          </div>
+        )}
+ 
+        {activeTab==="requests" && (
+          <div className="fade-up">
+            <h1 style={{fontWeight:700,fontSize:22,marginBottom:20}}>Roommate Requests</h1>
+            <div style={{display:"flex",flexDirection:"column",gap:14}}>
+              {requests.map(r => (
+                <div key={r.id} style={{background:"#fff",border:"1px solid var(--c-border)",borderRadius:"var(--r-md)",padding:18,display:"flex",alignItems:"center",gap:14}}>
+                  <div className="avatar" style={{width:48,height:48,fontSize:22}}>{r.avatar}</div>
+                  <div style={{flex:1}}>
+                    <div style={{fontWeight:700,fontSize:14}}>{r.name}</div>
+                    <div style={{fontSize:12,color:"var(--c-muted)"}}>{r.level} · {r.dept} · {r.budget}/mo</div>
+                    <div style={{display:"flex",gap:6,marginTop:6}}>
+                      {r.tags.slice(0,3).map(t => <span key={t} className="profile-tag">{t}</span>)}
+                    </div>
+                  </div>
+                  <div style={{display:"flex",gap:8}}>
+                    <button className="btn btn-outline btn-sm" onClick={()=>showToast("Request declined")}>Decline</button>
+                    <button className="btn btn-primary btn-sm" onClick={()=>{setPage("chat");showToast("Accepted! Opening chat...")}}>Accept & Chat</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+ 
+        {activeTab==="profile" && (
+          <div className="fade-up" style={{maxWidth:560}}>
+            <h1 style={{fontWeight:700,fontSize:22,marginBottom:20}}>Profile Settings</h1>
+            <div style={{background:"#fff",border:"1px solid var(--c-border)",borderRadius:"var(--r-lg)",padding:24}}>
+              <div style={{display:"flex",alignItems:"center",gap:16,marginBottom:24,paddingBottom:20,borderBottom:"1px solid var(--c-border)"}}>
+                <div className="avatar" style={{width:64,height:64,fontSize:28}}>{user?.avatar||"🧑"}</div>
+                <div>
+                  <div style={{fontWeight:700,fontSize:16}}>{user?.name}</div>
+                  <div style={{fontSize:13,color:"var(--c-muted)",marginBottom:8}}>{user?.email}</div>
+                  <button className="btn btn-outline btn-sm">Change Photo</button>
+                </div>
+              </div>
+              {[["Full Name",user?.name||""],["Email",user?.email||""],["Phone","+233 24 000 0000"],["University","University of Ghana"],["Department","Computer Science"],["Year","Year 2"]].map(([l,v]) => (
+                <div key={l} style={{marginBottom:16}}>
+                  <label className="label">{l}</label>
+                  <input className="input" defaultValue={v}/>
+                </div>
+              ))}
+              <button className="btn btn-primary" onClick={()=>showToast("Profile saved!")}>Save Changes</button>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+ 
+// ─────────────────────────────────────────────
+// MANAGER DASHBOARD
+// ─────────────────────────────────────────────
+function ManagerDashboard({ user, setPage, showToast }) {
+  const [activeTab, setActiveTab] = useState("overview");
+  const [addForm, setAddForm] = useState({ name:"", location:"", price:"", type:"Single", desc:"" });
+ 
+  const update = (k,v) => setAddForm({...addForm,[k]:v});
+ 
+  return (
+    <div style={{display:"flex",minHeight:"calc(100vh - 64px)"}}>
+      <div style={{width:220,flexShrink:0,background:"#fff",borderRight:"1px solid var(--c-border)",padding:"20px 12px"}} className="hide-mobile">
+        <div style={{padding:"8px 12px",marginBottom:16}}>
+          <div style={{display:"flex",alignItems:"center",gap:10}}>
+            <div className="avatar" style={{fontSize:22}}>{user?.avatar||"🏠"}</div>
+            <div>
+              <div style={{fontWeight:700,fontSize:14}}>{user?.name?.split(" ")[0]||"Manager"}</div>
+              <div style={{fontSize:11,color:"var(--c-orange)"}}>Hostel Manager</div>
+            </div>
+          </div>
+        </div>
+        {[["overview","📊","Overview"],["add","➕","Add Hostel"],["manage","🏠","My Listings"],["bookings","📋","Bookings"],["settings","⚙️","Settings"]].map(([id,icon,label]) => (
+          <div key={id} className={`sidebar-item ${activeTab===id?"active":""}`} onClick={()=>setActiveTab(id)}>
+            <span style={{fontSize:16}}>{icon}</span>
+            <span style={{fontSize:14,fontWeight:500}}>{label}</span>
+          </div>
+        ))}
+        <div className="sidebar-item" onClick={()=>setPage("chat")}>
+          <span style={{fontSize:16}}>💬</span><span style={{fontSize:14,fontWeight:500}}>Messages</span>
+          <span style={{marginLeft:"auto",background:"var(--c-orange)",color:"#fff",borderRadius:"9999px",fontSize:10,fontWeight:700,padding:"1px 7px"}}>5</span>
+        </div>
+      </div>
+ 
+      <div style={{flex:1,padding:28,overflowY:"auto",background:"var(--c-bg)"}}>
+        {activeTab==="overview" && (
+          <div className="fade-up">
+            <h1 style={{fontWeight:700,fontSize:22,marginBottom:4}}>Manager Dashboard</h1>
+            <p style={{fontSize:14,color:"var(--c-muted)",marginBottom:28}}>Welcome back, {user?.name?.split(" ")[0]}. Here's your performance overview.</p>
+            <div className="grid col-4" style={{gap:16,marginBottom:28}}>
+              {[["3","Active Listings","🏠"],["47","Total Enquiries","📬"],["12","Bookings This Month","📋"],["GH₵28,400","Revenue","💰"]].map(([n,l,i]) => (
+                <div key={l} style={{background:"#fff",border:"1px solid var(--c-border)",borderRadius:"var(--r-md)",padding:20}}>
+                  <div style={{fontSize:22,marginBottom:8}}>{i}</div>
+                  <div style={{fontFamily:"'Lora',serif",fontSize:n.startsWith("GH")?20:28,fontWeight:600,lineHeight:1,marginBottom:4}}>{n}</div>
+                  <div style={{fontSize:13,color:"var(--c-muted)"}}>{l}</div>
+                </div>
+              ))}
+            </div>
+ 
+            <div style={{background:"#fff",border:"1px solid var(--c-border)",borderRadius:"var(--r-lg)",padding:20}}>
+              <div style={{fontWeight:700,marginBottom:16}}>Recent Enquiries</div>
+              {ROOMMATES.slice(0,4).map(r => (
+                <div key={r.id} style={{display:"flex",alignItems:"center",gap:12,padding:"12px 0",borderBottom:"1px solid var(--c-border)"}}>
+                  <div className="avatar" style={{fontSize:18}}>{r.avatar}</div>
+                  <div style={{flex:1}}>
+                    <div style={{fontWeight:600,fontSize:14}}>{r.name}</div>
+                    <div style={{fontSize:12,color:"var(--c-muted)"}}>Interested in: The Loft Residence · {r.level}</div>
+                  </div>
+                  <div style={{display:"flex",gap:8}}>
+                    <button className="btn btn-outline btn-sm" onClick={()=>showToast("Opening chat...")}>Reply</button>
+                    <button className="btn btn-primary btn-sm" onClick={()=>showToast("Booking confirmed!")}>Confirm</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+ 
+        {activeTab==="add" && (
+          <div className="fade-up" style={{maxWidth:600}}>
+            <h1 style={{fontWeight:700,fontSize:22,marginBottom:4}}>Add New Hostel</h1>
+            <p style={{fontSize:14,color:"var(--c-muted)",marginBottom:24}}>Fill in the details to list your property</p>
+            <div style={{background:"#fff",border:"1px solid var(--c-border)",borderRadius:"var(--r-lg)",padding:24}}>
+              <div style={{marginBottom:16}}><label className="label">Hostel Name</label><input className="input" placeholder="e.g. The Loft Residence" value={addForm.name} onChange={e=>update("name",e.target.value)}/></div>
+              <div className="grid col-2" style={{gap:14,marginBottom:16}}>
+                <div><label className="label">Location</label><input className="input" placeholder="e.g. East Legon, Accra" value={addForm.location} onChange={e=>update("location",e.target.value)}/></div>
+                <div><label className="label">Nearest University</label><select className="input select"><option>University of Ghana</option><option>KNUST</option><option>GIMPA</option><option>UCC</option></select></div>
+              </div>
+              <div className="grid col-2" style={{gap:14,marginBottom:16}}>
+                <div><label className="label">Price from (GH₵/month)</label><input className="input" type="number" placeholder="e.g. 800" value={addForm.price} onChange={e=>update("price",e.target.value)}/></div>
+                <div><label className="label">Room Type</label>
+                  <select className="input select" value={addForm.type} onChange={e=>update("type",e.target.value)}>
+                    <option>Single</option><option>Double</option><option>Self-contained</option><option>Studio</option>
+                  </select>
+                </div>
+              </div>
+              <div style={{marginBottom:16}}><label className="label">Description</label><textarea className="input" rows={4} placeholder="Describe your hostel..." value={addForm.desc} onChange={e=>update("desc",e.target.value)} style={{resize:"vertical"}}/></div>
+ 
+              {/* Image upload */}
+              <div style={{marginBottom:16}}>
+                <label className="label">Photos</label>
+                <div style={{border:"2px dashed var(--c-border)",borderRadius:"var(--r-md)",padding:"32px 20px",textAlign:"center",cursor:"pointer",transition:"border-color .2s"}}
+                  onMouseOver={e=>e.currentTarget.style.borderColor="var(--c-blue)"}
+                  onMouseOut={e=>e.currentTarget.style.borderColor="var(--c-border)"}
+                  onClick={()=>showToast("File picker would open here")}>
+                  <div style={{fontSize:32,marginBottom:8}}>📸</div>
+                  <div style={{fontWeight:600,marginBottom:4}}>Click to upload photos</div>
+                  <div style={{fontSize:12,color:"var(--c-muted)"}}>PNG, JPG · Max 10MB each · Up to 10 photos</div>
+                </div>
+              </div>
+ 
+              {/* Amenities */}
+              <div style={{marginBottom:20}}>
+                <label className="label">Amenities</label>
+                <div className="grid col-2" style={{gap:8,marginTop:8}}>
+                  {["WiFi","Generator","Security","CCTV","Swimming Pool","Gym","Parking","Laundry","AC","Canteen"].map(a => (
+                    <label key={a} style={{display:"flex",alignItems:"center",gap:8,cursor:"pointer",fontSize:13}}>
+                      <input type="checkbox" style={{accentColor:"var(--c-blue)"}}/>{a}
+                    </label>
+                  ))}
+                </div>
+              </div>
+ 
+              <div style={{display:"flex",gap:10}}>
+                <button className="btn btn-outline" style={{flex:1,justifyContent:"center"}}>Save Draft</button>
+                <button className="btn btn-primary" style={{flex:2,justifyContent:"center"}} onClick={()=>showToast("Hostel submitted for review! 🎉")}>Submit for Review →</button>
+              </div>
+            </div>
+          </div>
+        )}
+ 
+        {activeTab==="manage" && (
+          <div className="fade-up">
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:20}}>
+              <h1 style={{fontWeight:700,fontSize:22}}>My Listings</h1>
+              <button className="btn btn-primary btn-sm" onClick={()=>setActiveTab("add")}>+ Add Hostel</button>
+            </div>
+            <div style={{display:"flex",flexDirection:"column",gap:14}}>
+              {HOSTELS.slice(0,3).map(h => (
+                <div key={h.id} style={{background:"#fff",border:"1px solid var(--c-border)",borderRadius:"var(--r-md)",padding:18,display:"flex",alignItems:"center",gap:14}}>
+                  <div style={{width:60,height:60,borderRadius:"var(--r-sm)",background:h.gradient,display:"flex",alignItems:"center",justifyContent:"center",fontSize:28,flexShrink:0}}>{h.emoji}</div>
+                  <div style={{flex:1}}>
+                    <div style={{fontWeight:700,fontSize:15}}>{h.name}</div>
+                    <div style={{fontSize:12,color:"var(--c-muted)"}}>{h.location} · GH₵{h.price}/mo</div>
+                    <div style={{display:"flex",gap:8,marginTop:8}}>
+                      <span className="badge badge-green">✓ Verified</span>
+                      <span className="badge badge-blue">{h.rooms.reduce((a,r)=>a+r.avail,0)} rooms available</span>
+                    </div>
+                  </div>
+                  <div style={{display:"flex",gap:8}}>
+                    <button className="btn btn-outline btn-sm" onClick={()=>showToast("Opening editor...")}>Edit</button>
+                    <button className="btn btn-primary btn-sm" onClick={()=>setPage("hostel-detail",h)}>View</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+ 
+        {activeTab==="bookings" && (
+          <div className="fade-up">
+            <h1 style={{fontWeight:700,fontSize:22,marginBottom:20}}>Bookings</h1>
+            <div className="tabs" style={{marginBottom:24,width:"fit-content"}}>
+              {["Pending","Confirmed","Completed"].map(t => (
+                <div key={t} className={`tab ${t==="Pending"?"active":""}`}>{t}</div>
+              ))}
+            </div>
+            <div style={{display:"flex",flexDirection:"column",gap:12}}>
+              {ROOMMATES.slice(0,3).map((r,i) => (
+                <div key={r.id} style={{background:"#fff",border:"1px solid var(--c-border)",borderRadius:"var(--r-md)",padding:18,display:"flex",alignItems:"center",gap:14}}>
+                  <div className="avatar" style={{fontSize:18}}>{r.avatar}</div>
+                  <div style={{flex:1}}>
+                    <div style={{fontWeight:600,fontSize:14}}>{r.name}</div>
+                    <div style={{fontSize:12,color:"var(--c-muted)"}}>Single Room · The Loft Residence</div>
+                    <div style={{fontSize:12,color:"var(--c-muted)",marginTop:2}}>Check-in: Sept 1, 2025 · Duration: 12 months</div>
+                  </div>
+                  <div style={{textAlign:"right"}}>
+                    <div style={{fontWeight:700,fontSize:15,marginBottom:6}}>GH₵950/mo</div>
+                    <span className="badge badge-orange">Pending</span>
+                  </div>
+                  <div style={{display:"flex",gap:8}}>
+                    <button className="btn btn-outline btn-sm" onClick={()=>showToast("Declined")}>Decline</button>
+                    <button className="btn btn-green btn-sm" onClick={()=>showToast("Booking confirmed!")}>Confirm</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+ 
+        {activeTab==="settings" && (
+          <div className="fade-up" style={{maxWidth:500}}>
+            <h1 style={{fontWeight:700,fontSize:22,marginBottom:20}}>Account Settings</h1>
+            <div style={{background:"#fff",border:"1px solid var(--c-border)",borderRadius:"var(--r-lg)",padding:24}}>
+              {[["Business Name","My Hostel Properties Ltd"],["Contact Email",user?.email||"manager@hostels.gh"],["Phone","+233 24 123 4567"],["WhatsApp","+233 24 123 4567"]].map(([l,v]) => (
+                <div key={l} style={{marginBottom:16}}>
+                  <label className="label">{l}</label>
+                  <input className="input" defaultValue={v}/>
+                </div>
+              ))}
+              <button className="btn btn-primary" onClick={()=>showToast("Settings saved!")}>Save Changes</button>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+ 
+// ─────────────────────────────────────────────
+// CHAT PAGE
+// ─────────────────────────────────────────────
+function ChatPage({ user }) {
+  const [activeChat, setActiveChat] = useState(1);
+  const [messages, setMessages] = useState(MESSAGES);
+  const [input, setInput] = useState("");
+  const bottomRef = useRef(null);
+ 
+  const send = () => {
+    if(!input.trim()) return;
+    const newMsg = { id: Date.now(), from:"me", text:input.trim(), time:"Just now" };
+    setMessages(prev => ({ ...prev, [activeChat]: [...(prev[activeChat]||[]), newMsg] }));
+    setInput("");
+    // Auto-reply
+    setTimeout(() => {
+      const replies = ["Sounds great! 😊","That works for me!","Let me check and get back to you","Perfect, thanks for letting me know!","Sure, I'm available this week"];
+      const reply = { id: Date.now()+1, from:"them", text:replies[Math.floor(Math.random()*replies.length)], time:"Just now" };
+      setMessages(prev => ({ ...prev, [activeChat]: [...(prev[activeChat]||[]), reply] }));
+    }, 1200);
+  };
+ 
+  useEffect(() => { bottomRef.current?.scrollIntoView({ behavior:"smooth" }); }, [messages, activeChat]);
+ 
+  const chatUser = CHAT_USERS.find(c => c.id === activeChat);
+  const msgs = messages[activeChat] || [];
+ 
+  return (
+    <div style={{display:"flex",height:"calc(100vh - 64px)",overflow:"hidden"}}>
+      {/* Sidebar */}
+      <div style={{width:300,flexShrink:0,background:"#fff",borderRight:"1px solid var(--c-border)",display:"flex",flexDirection:"column"}}>
+        <div style={{padding:"16px 16px 12px",borderBottom:"1px solid var(--c-border)"}}>
+          <div style={{fontWeight:700,fontSize:16,marginBottom:10}}>Messages</div>
+          <input className="input" placeholder="Search conversations..." style={{fontSize:13}}/>
+        </div>
+        <div style={{overflowY:"auto",flex:1}}>
+          {CHAT_USERS.map(cu => (
+            <div key={cu.id} style={{padding:"12px 16px",display:"flex",alignItems:"center",gap:12,cursor:"pointer",background:activeChat===cu.id?"var(--c-blue-light)":"transparent",borderLeft:activeChat===cu.id?"3px solid var(--c-blue)":"3px solid transparent",transition:"all .15s"}}
+              onClick={()=>setActiveChat(cu.id)}>
+              <div style={{position:"relative"}}>
+                <div className="avatar" style={{fontSize:20}}>{cu.avatar}</div>
+                <div style={{position:"absolute",bottom:0,right:0,width:10,height:10,borderRadius:"50%",background:"#4ade80",border:"2px solid #fff"}}/>
+              </div>
+              <div style={{flex:1,minWidth:0}}>
+                <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:2}}>
+                  <span style={{fontWeight:600,fontSize:14}}>{cu.name}</span>
+                  <span style={{fontSize:11,color:"var(--c-muted)"}}>{cu.time}</span>
+                </div>
+                <div style={{fontSize:12,color:"var(--c-muted)",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{cu.lastMsg}</div>
+              </div>
+              {cu.unread > 0 && (
+                <div style={{width:18,height:18,borderRadius:"50%",background:"var(--c-blue)",color:"#fff",fontSize:10,fontWeight:700,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{cu.unread}</div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+ 
+      {/* Chat area */}
+      <div style={{flex:1,display:"flex",flexDirection:"column",background:"var(--c-bg)"}}>
+        {/* Header */}
+        <div style={{background:"#fff",borderBottom:"1px solid var(--c-border)",padding:"12px 20px",display:"flex",alignItems:"center",gap:12}}>
+          <div style={{position:"relative"}}>
+            <div className="avatar" style={{fontSize:20}}>{chatUser?.avatar}</div>
+            <div style={{position:"absolute",bottom:0,right:0,width:10,height:10,borderRadius:"50%",background:"#4ade80",border:"2px solid #fff"}}/>
+          </div>
+          <div>
+            <div style={{fontWeight:700,fontSize:15}}>{chatUser?.name}</div>
+            <div style={{fontSize:12,color:"var(--c-green)",fontWeight:500}}>Online</div>
+          </div>
+          <div style={{marginLeft:"auto",display:"flex",gap:8}}>
+            <button className="btn btn-icon btn-outline" onClick={()=>{}}>📞</button>
+            <button className="btn btn-icon btn-outline" onClick={()=>{}}>🎥</button>
+            <button className="btn btn-icon btn-outline" onClick={()=>{}}>⋮</button>
+          </div>
+        </div>
+ 
+        {/* Messages */}
+        <div style={{flex:1,overflowY:"auto",padding:20,display:"flex",flexDirection:"column",gap:12}}>
+          {msgs.map(msg => (
+            <div key={msg.id} style={{display:"flex",flexDirection:"column",alignItems:msg.from==="me"?"flex-end":"flex-start"}}>
+              <div className={`chat-bubble ${msg.from==="me"?"sent":"recv"}`}>{msg.text}</div>
+              <div style={{fontSize:10,color:"var(--c-muted)",marginTop:3,padding:"0 4px"}}>{msg.time}</div>
+            </div>
+          ))}
+          <div ref={bottomRef}/>
+        </div>
+ 
+        {/* Input */}
+        <div style={{background:"#fff",borderTop:"1px solid var(--c-border)",padding:"12px 16px",display:"flex",alignItems:"center",gap:10}}>
+          <button className="btn btn-icon btn-outline" onClick={()=>{}}>📎</button>
+          <button className="btn btn-icon btn-outline" onClick={()=>{}}>😊</button>
+          <input className="input" style={{flex:1}} placeholder="Type a message..." value={input} onChange={e=>setInput(e.target.value)} onKeyDown={e=>e.key==="Enter"&&send()}/>
+          <button className="btn btn-primary btn-icon" style={{borderRadius:"50%",width:40,height:40,flexShrink:0}} onClick={send} disabled={!input.trim()}>→</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+ 
+// ─────────────────────────────────────────────
+// APP
+// ─────────────────────────────────────────────
+function App() {
+  const [page, setPage] = useState("home");
+  const [pageData, setPageData] = useState(null);
+  const [user, setUser] = useState(null);
+  const [toast, setToast] = useState(null);
+ 
+  const navigate = (p, data) => {
+    setPage(p);
+    setPageData(data || null);
+    window.scrollTo({ top:0, behavior:"smooth" });
+  };
+ 
+  const showToast = (msg) => {
+    setToast(msg);
+    setTimeout(() => setToast(null), 3300);
+  };
+ 
+  const showPage = () => {
+    switch(page) {
+      case "home": return <HomePage setPage={navigate}/>;
+      case "listings": return <ListingsPage setPage={navigate} showToast={showToast}/>;
+      case "hostel-detail": return <HostelDetailPage hostel={pageData} setPage={navigate} showToast={showToast} user={user}/>;
+      case "roommates": return <RoommatePage setPage={navigate} showToast={showToast} user={user}/>;
+      case "login": return <LoginPage setPage={navigate} setUser={setUser} showToast={showToast}/>;
+      case "signup": return <SignupPage setPage={navigate} setUser={setUser} showToast={showToast}/>;
+      case "student-dashboard": return <StudentDashboard user={user} setPage={navigate} showToast={showToast}/>;
+      case "manager-dashboard": return <ManagerDashboard user={user} setPage={navigate} showToast={showToast}/>;
+      case "chat": return <ChatPage user={user}/>;
+      default: return <HomePage setPage={navigate}/>;
+    }
+  };
+ 
+  return (
+    <div>
+      <Nav page={page} setPage={navigate} user={user} setUser={setUser}/>
+      <div key={page}>
+        {showPage()}
+      </div>
+      {toast && <Toast msg={toast} onClose={()=>setToast(null)}/>}
+    </div>
+  );
+}
+ 
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
+ 
